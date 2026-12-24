@@ -1,0 +1,61 @@
+# Maintainer: Krekerik <373275158+Krekerik@users.noreply.github.com>
+pkgname=hyperx-control
+_reponame=hyperx-linux-control
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Native Linux control app for HyperX wireless headsets (EQ, battery, sidetone, auto power-off, tray)"
+arch=('x86_64')
+url="https://github.com/Krekerik/${_reponame}"
+license=('MIT')
+options=('!lto')
+depends=(
+  'gtk3'
+  'webkit2gtk-4.1'
+  'hidapi'
+  'libayatana-appindicator'
+  'hicolor-icon-theme'
+)
+makedepends=(
+  'rust'
+  'cargo'
+  'nodejs'
+  'npm'
+)
+optdepends=(
+  'polkit: one-click udev rules & Cloud III S runtime quirk helper'
+)
+install="${pkgname}.install"
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "${srcdir}/${_reponame}-${pkgver}/src-tauri"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "${srcdir}/${_reponame}-${pkgver}"
+  npm ci --prefer-offline
+  npm run build
+  cd src-tauri
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --release --frozen --features custom-protocol
+}
+
+check() {
+  cd "${srcdir}/${_reponame}-${pkgver}/src-tauri"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --release --frozen --features custom-protocol
+}
+
+package() {
+  cd "${srcdir}/${_reponame}-${pkgver}"
+  install -Dm755 "src-tauri/target/release/${pkgname}" "${pkgdir}/usr/bin/${pkgname}"
+  install -Dm644 "packaging/udev/99-hyperx-control.rules" "${pkgdir}/usr/lib/udev/rules.d/99-hyperx-control.rules"
+  install -Dm644 "packaging/desktop/hyperx-control.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+  install -Dm644 "packaging/icons/hyperx-control.png" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/${pkgname}.png"
+  install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

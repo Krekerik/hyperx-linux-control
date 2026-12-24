@@ -1,0 +1,19 @@
+post_install() {
+  echo "==> Reloading udev rules for HyperX wireless headsets..."
+  udevadm control --reload-rules >/dev/null 2>&1 || true
+  udevadm trigger >/dev/null 2>&1 || true
+  echo ""
+  echo "==> Note for HyperX Cloud III S Wireless (03f0:02cc / 03f0:06be):"
+  echo "    On Linux kernel >= 7.2, add the USB quirk so battery & status replies work:"
+  echo "      usbcore.quirks=03f0:02cc:r   (or 03f0:06be:r for rev. 1)"
+  echo "    Then unplug the dongle for 5 seconds and plug it back in."
+  echo ""
+}
+
+post_upgrade() {
+  post_install
+}
+
+post_remove() {
+  udevadm control --reload-rules >/dev/null 2>&1 || true
+}

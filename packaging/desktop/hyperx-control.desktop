@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HyperX Control
+Comment=Configure HyperX wireless headsets (EQ, battery, sidetone, auto power-off)
+Exec=hyperx-control
+Icon=hyperx-control
+Terminal=false
+Categories=AudioVideo;Audio;Utility;Settings;
+Keywords=hyperx;headset;equalizer;battery;cloud;wireless;
+StartupWMClass=hyperx-control

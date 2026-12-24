@@ -1,0 +1,26 @@
+[package]
+name = "hyperx-control"
+version = "1.0.0"
+description = "Native Linux control app for HyperX wireless headsets (Cloud III S, Cloud III, Cloud Alpha, Alpha 2, Cloud II, Cloud Flight)"
+authors = ["Krekerik"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "hyperx_control_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hidapi = { version = "2.6", default-features = false, features = ["linux-native"] }
+dirs = "5"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
