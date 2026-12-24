@@ -1,0 +1,23 @@
+pkgbase = hyperx-control
+	pkgdesc = Native Linux control app for HyperX wireless headsets (EQ, battery, sidetone, auto power-off, tray)
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/Krekerik/hyperx-linux-control
+	install = hyperx-control.install
+	arch = x86_64
+	license = MIT
+	makedepends = rust
+	makedepends = cargo
+	makedepends = nodejs
+	makedepends = npm
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = hidapi
+	depends = libayatana-appindicator
+	depends = hicolor-icon-theme
+	optdepends = polkit: one-click udev rules & Cloud III S runtime quirk helper
+	options = !lto
+	source = hyperx-control-1.0.0.tar.gz::https://github.com/Krekerik/hyperx-linux-control/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 63a93ce856d4a9798731410bc8faedf88cad1bfa07ad72894a979e62bff0f619
+
+pkgname = hyperx-control
