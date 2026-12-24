@@ -17,28 +17,28 @@ Native Linux desktop companion app for **HyperX wireless headsets** (**Rust + `h
 
 ## Quick Start on CachyOS / Arch Linux
 
-### From AUR (recommended once published)
+### One-line Install (prebuilt package, recommended)
 ```bash
-yay -S hyperx-control
-# or
-paru -S hyperx-control
-# or search "hyperx-control" in Shelly
+sudo pacman -U https://github.com/Krekerik/hyperx-linux-control/releases/download/v1.0.0/hyperx-control-1.0.0-1-x86_64.pkg.tar.zst
 ```
 
-### Build from Source
+### Build & Install via `makepkg`
+```bash
+git clone https://github.com/Krekerik/hyperx-linux-control.git
+cd hyperx-linux-control/packaging/arch
+makepkg -si
+```
+
+### AUR (`yay`, `paru`, `shelly`) — coming soon
+The AUR package (`hyperx-control`) is prepared in [`packaging/arch/`](packaging/arch/) and will be published once AUR re-opens new account registrations. See [`packaging/arch/AUR_README.md`](packaging/arch/AUR_README.md).
+
+### Build from Source (manual)
 ```bash
 npm install
 npm run build
 cd src-tauri && cargo build --release --features custom-protocol
 ./target/release/hyperx-control
 ```
-
-Or install cleanly via `makepkg`:
-```bash
-cd packaging/arch
-makepkg -si
-```
-See [`packaging/arch/AUR_README.md`](packaging/arch/AUR_README.md) for publishing to the AUR (`yay`, `paru`, `shelly`).
 
 ## Companion App
 
